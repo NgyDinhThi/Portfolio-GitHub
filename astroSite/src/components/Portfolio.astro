@@ -1,0 +1,232 @@
+---
+// src/components/Portfolio.astro
+const projects = [
+  {
+    no: "01",
+    title: "Green Ninja",
+    desc: "Dự án game Top-down hành động với hệ thống nhiệm vụ và tương tác NPC phức tạp. Tập trung vào xử lý dữ liệu Backend qua JSON/BinaryFormatter và kiến trúc code chuẩn với Singleton/Manager pattern.",
+    tags: ["Unity", "C#", "Design Patterns", "JSON"],
+    demo: "https://drive.google.com/file/d/1XhfOmXOpOx-iIf4pmXPFn1PT_rTqfnnM/view?usp=sharing",
+  },
+  {
+    no: "02",
+    title: "Block Adventure",
+    desc: "Game puzzle casual xây dựng trên Unity, tập trung vào tối ưu hóa hiệu suất thông qua Object Pooling và quản lý trạng thái game hiệu quả. Áp dụng nguyên lý SOLID và Design Patterns để tách biệt trách nhiệm trong mã nguồn.",
+    tags: ["Unity", "C#", "SOLID"],
+    demo: "https://drive.google.com/file/d/1kMbJRgbXT1XkrmlcriEC1GSb3Rksq1mM/view?usp=sharing#",
+  },
+  {
+    no: "03",
+    title: "BIM Sync Manager",
+    desc: "Một giải pháp tích hợp chuyên dụng giúp kết nối mô hình Revit với nền tảng web theo thời gian thực. Cho phép người dùng không cài đặt Revit vẫn có thể truy cập và tương tác với dữ liệu công trình qua giao diện web.",
+    tags: ["C# (.NET)", "Revit API", "Python (Flask)", "Socket.IO"],
+    demo: "https://drive.google.com/file/d/1Uge3dbiqPYUm5VwrZYvSQrNfIfjrU3ub/view?usp=sharing",
+  },
+];
+
+const certificates = [
+  {
+    date: "06/2026",
+    title: "Best Thesis Awards 2026",
+    issuer: "Hanoi University of Mining and Geology",
+    desc: "Development of a data synchronization and information retrieval solution for BIM-Revit projects.",
+  },
+];
+---
+<section id="portfolio" class="pt-20 pb-32 bg-[#fcfcfc] border-t border-slate-100 scroll-mt-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-[11px] tracking-[0.3em] text-[#3aa693] font-bold uppercase mb-4">
+        03 — Portfolio
+      </p>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+        Portfolio Showcase
+      </h2>
+      <p class="text-slate-500 text-sm md:text-base font-light">
+        Explore my journey through projects, certifications, and technical expertise.
+      </p>
+    </div>
+
+    <!-- Segmented Tabs -->
+    <div
+      role="tablist"
+      aria-label="Portfolio sections"
+      class="max-w-2xl mx-auto mb-14 p-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 grid grid-cols-3 gap-1"
+    >
+      <button
+        type="button"
+        role="tab"
+        data-tab="projects"
+        aria-selected="true"
+        class="portfolio-tab px-4 py-2.5 rounded-full text-xs md:text-sm font-medium transition-all duration-200 cursor-pointer bg-[#3aa693] text-white shadow-sm"
+      >
+        Projects
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-tab="certificates"
+        aria-selected="false"
+        class="portfolio-tab px-4 py-2.5 rounded-full text-xs md:text-sm font-medium transition-all duration-200 cursor-pointer text-slate-500 hover:text-slate-900"
+      >
+        Certificates
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-tab="tech-stack"
+        aria-selected="false"
+        class="portfolio-tab px-4 py-2.5 rounded-full text-xs md:text-sm font-medium transition-all duration-200 cursor-pointer text-slate-500 hover:text-slate-900"
+      >
+        Tech Stack
+      </button>
+    </div>
+
+    <!-- Tab 1: Projects -->
+    <div data-panel="projects" class="portfolio-panel">
+      <div>
+        {projects.map((p) => (
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start py-12 border-t border-slate-100">
+            <div class="md:col-span-4 flex items-baseline gap-5">
+              <span class="text-sm font-mono text-slate-300">{p.no}</span>
+              <h3 class="text-2xl font-bold text-[#3aa693]">{p.title}</h3>
+            </div>
+
+            <div class="md:col-span-5">
+              <p class="text-slate-500 text-sm font-light leading-relaxed">{p.desc}</p>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-5">
+              <div class="flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <span class="px-3 py-1.5 border border-slate-200 bg-white text-slate-500 text-[10px] tracking-wider uppercase font-medium">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={p.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#3aa693] hover:text-[#2d8576] text-[10px] tracking-[0.2em] font-bold uppercase transition-colors"
+              >
+                View the demo →
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tab 2: Certificates -->
+    <div data-panel="certificates" class="portfolio-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {certificates.map((c) => (
+          <div class="p-6 rounded-xl border border-slate-200 bg-white hover:border-[#3aa693]/50 transition-colors flex flex-col justify-between gap-4">
+            <div>
+              <p class="text-xs font-mono text-[#3aa693] font-medium mb-2">{c.date}</p>
+              <h3 class="text-lg font-bold text-slate-900 mb-1">{c.title}</h3>
+              <p class="text-xs text-slate-400 font-medium mb-3">{c.issuer}</p>
+              <p class="text-slate-500 text-sm font-light leading-relaxed">{c.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tab 3: Tech Stack -->
+    <div data-panel="tech-stack" class="portfolio-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+        <div class="flex flex-col gap-6">
+          <h3 class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase border-b border-slate-100 pb-4">
+            Core Languages
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              C# (.NET)
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm">
+              Python <span class="text-slate-300 mx-1">·</span> <span class="text-slate-400 text-xs italic">Learning</span>
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm">
+              JavaScript <span class="text-slate-300 mx-1">·</span> <span class="text-slate-400 text-xs italic">Learning</span>
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm">
+              HTML5 & CSS3 <span class="text-slate-300 mx-1">·</span> <span class="text-slate-400 text-xs italic">Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <h3 class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase border-b border-slate-100 pb-4">
+            Frameworks & Tools
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              Flask
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              Socket.IO
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              Newtonsoft.Json
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              Unity
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <h3 class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase border-b border-slate-100 pb-4">
+            Specialized APIs
+          </h3>
+          <div class="flex flex-wrap gap-3">
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              Autodesk Revit API
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              Google Model-Viewer
+            </div>
+            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
+              WebSockets
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.portfolio-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.portfolio-panel');
+
+  const activeClasses = ['bg-[#3aa693]', 'text-white', 'shadow-sm'];
+  const inactiveClasses = ['text-slate-500', 'hover:text-slate-900'];
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+
+      tabs.forEach((t) => {
+        const isSelected = t.dataset.tab === target;
+        t.setAttribute('aria-selected', String(isSelected));
+        if (isSelected) {
+          t.classList.add(...activeClasses);
+          t.classList.remove(...inactiveClasses);
+        } else {
+          t.classList.remove(...activeClasses);
+          t.classList.add(...inactiveClasses);
+        }
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.panel !== target);
+      });
+    });
+  });
+</script>
