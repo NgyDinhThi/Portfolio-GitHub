@@ -73,7 +73,7 @@ const { title = 'Nguyen Dinh Thi | Game Dev & BIM Dev' } = Astro.props;
 
 			// 3. Active nav highlight on scroll
 			const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-nav]');
-			const sections = ['about', 'portfolio', 'contact']
+			const sections = ['home', 'about', 'portfolio', 'contact']
 				.map((id) => document.getElementById(id))
 				.filter((el): el is HTMLElement => Boolean(el));
 
