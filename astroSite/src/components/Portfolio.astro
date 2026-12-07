@@ -4,12 +4,21 @@ import { projects } from '../data/projects';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const certificates = [
+interface CertificateItem {
+  date: string;
+  title: string;
+  issuer: string;
+  desc: string;
+  image?: string;
+}
+
+const certificates: CertificateItem[] = [
   {
     date: "06/2026",
     title: "Best Thesis Awards 2026",
     issuer: "Hanoi University of Mining and Geology",
     desc: "Development of a data synchronization and information retrieval solution for BIM-Revit projects.",
+    image: "/certificates/best-thesis-award-2026.jpg",
   },
 ];
 
@@ -234,14 +243,45 @@ const techStack: TechItem[] = [
     <div data-panel="certificates" class="portfolio-panel hidden">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {certificates.map((c) => (
-          <div class="p-6 rounded-xl border border-slate-200 bg-white hover:border-[#3aa693]/50 transition-colors flex flex-col justify-between gap-4">
-            <div>
-              <p class="text-xs font-mono text-[#3aa693] font-medium mb-2">{c.date}</p>
-              <h3 class="text-lg font-bold text-slate-900 mb-1">{c.title}</h3>
-              <p class="text-xs text-slate-400 font-medium mb-3">{c.issuer}</p>
-              <p class="text-slate-500 text-sm font-light leading-relaxed">{c.desc}</p>
+          <article class="group rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-[#3aa693]/60 hover:shadow-md transition-all duration-300 flex flex-col">
+            {c.image && (
+              <button
+                type="button"
+                data-cert-src={encodeURI(`${base}${c.image}`)}
+                data-cert-alt={`${c.title} certificate`}
+                aria-label={`View ${c.title} certificate`}
+                class="cert-preview-btn block w-full p-3 pb-0 text-left cursor-pointer"
+              >
+                <div class="relative w-full h-72 overflow-hidden rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-2">
+                  <img
+                    src={encodeURI(`${base}${c.image}`)}
+                    alt={`${c.title} certificate`}
+                    loading="lazy"
+                    class="max-w-full max-h-full object-contain rounded-lg shadow-xs group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors duration-300 flex items-center justify-center">
+                    <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-slate-800 text-xs font-medium shadow-md">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#3aa693]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      <span>View Certificate</span>
+                    </span>
+                  </div>
+                </div>
+              </button>
+            )}
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <p class="text-xs font-mono text-[#3aa693] font-medium mb-2">{c.date}</p>
+                <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#3aa693] transition-colors mb-1">{c.title}</h3>
+                <p class="text-xs text-slate-400 font-medium mb-3">{c.issuer}</p>
+                <p class="text-slate-500 text-sm font-light leading-relaxed">{c.desc}</p>
+              </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
@@ -331,6 +371,33 @@ const techStack: TechItem[] = [
     </div>
 
   </div>
+
+  <!-- Certificate Lightbox Modal -->
+  <dialog
+    id="certLightbox"
+    class="backdrop:bg-slate-900/75 backdrop:backdrop-blur-xs bg-transparent p-4 max-w-4xl w-full m-auto outline-none"
+  >
+    <div class="relative flex flex-col items-center">
+      <button
+        type="button"
+        id="closeCertLightbox"
+        aria-label="Close certificate preview"
+        class="mb-3 self-end inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-slate-800 text-xs font-medium shadow-md cursor-pointer transition-colors"
+      >
+        <span>Close</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <img
+        id="certLightboxImg"
+        src=""
+        alt=""
+        class="max-h-[82vh] w-auto max-w-full rounded-xl shadow-2xl bg-white"
+      />
+    </div>
+  </dialog>
 </section>
 
 <script>
@@ -392,5 +459,32 @@ const techStack: TechItem[] = [
         card.classList.toggle('pointer-events-none', dim);
       });
     });
+  });
+
+  // Certificate lightbox preview
+  const certLightbox = document.getElementById('certLightbox') as HTMLDialogElement | null;
+  const certLightboxImg = document.getElementById('certLightboxImg') as HTMLImageElement | null;
+  const closeCertLightbox = document.getElementById('closeCertLightbox');
+
+  document.querySelectorAll<HTMLButtonElement>('.cert-preview-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.dataset.certSrc;
+      const alt = btn.dataset.certAlt || 'Certificate preview';
+      if (certLightbox && certLightboxImg && src) {
+        certLightboxImg.src = src;
+        certLightboxImg.alt = alt;
+        certLightbox.showModal();
+      }
+    });
+  });
+
+  closeCertLightbox?.addEventListener('click', () => {
+    certLightbox?.close();
+  });
+
+  certLightbox?.addEventListener('click', (e) => {
+    if (e.target === certLightbox) {
+      certLightbox.close();
+    }
   });
 </script>
