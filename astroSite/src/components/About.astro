@@ -1,5 +1,6 @@
 ---
 // src/components/About.astro
+const cvUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/NGUYEN-DINH-THI-CV.pdf`;
 ---
 <section id="about" class="pt-20 pb-32 bg-[#fcfcfc] border-t border-slate-100 scroll-mt-24">
   <div class="max-w-6xl mx-auto px-6">
@@ -26,6 +27,32 @@
           My unique expertise lies at the intersection of traditional backend engineering, BIM
           Integration, and Game development.
         </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={cvUrl}
+            download="NGUYEN-DINH-THI-CV.pdf"
+            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#3aa693] hover:bg-[#2d8576] text-white font-medium text-sm transition-all duration-300 shadow-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <polyline points="9 15 12 18 15 15" />
+            </svg>
+            Download CV
+          </a>
+
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm transition-all duration-300"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+            View Projects
+          </a>
+        </div>
       </div>
 
       <div class="space-y-16">
