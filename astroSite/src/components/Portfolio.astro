@@ -1,28 +1,8 @@
 ---
 // src/components/Portfolio.astro
-const projects = [
-  {
-    no: "01",
-    title: "Green Ninja",
-    desc: "Dự án game Top-down hành động với hệ thống nhiệm vụ và tương tác NPC phức tạp. Tập trung vào xử lý dữ liệu Backend qua JSON/BinaryFormatter và kiến trúc code chuẩn với Singleton/Manager pattern.",
-    tags: ["Unity", "C#", "Design Patterns", "JSON"],
-    demo: "https://drive.google.com/file/d/1XhfOmXOpOx-iIf4pmXPFn1PT_rTqfnnM/view?usp=sharing",
-  },
-  {
-    no: "02",
-    title: "Block Adventure",
-    desc: "Game puzzle casual xây dựng trên Unity, tập trung vào tối ưu hóa hiệu suất thông qua Object Pooling và quản lý trạng thái game hiệu quả. Áp dụng nguyên lý SOLID và Design Patterns để tách biệt trách nhiệm trong mã nguồn.",
-    tags: ["Unity", "C#", "SOLID"],
-    demo: "https://drive.google.com/file/d/1kMbJRgbXT1XkrmlcriEC1GSb3Rksq1mM/view?usp=sharing#",
-  },
-  {
-    no: "03",
-    title: "BIM Sync Manager",
-    desc: "Một giải pháp tích hợp chuyên dụng giúp kết nối mô hình Revit với nền tảng web theo thời gian thực. Cho phép người dùng không cài đặt Revit vẫn có thể truy cập và tương tác với dữ liệu công trình qua giao diện web.",
-    tags: ["C# (.NET)", "Revit API", "Python (Flask)", "Socket.IO"],
-    demo: "https://drive.google.com/file/d/1Uge3dbiqPYUm5VwrZYvSQrNfIfjrU3ub/view?usp=sharing",
-  },
-];
+import { projects } from '../data/projects';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const certificates = [
   {
@@ -86,36 +66,62 @@ const certificates = [
 
     <!-- Tab 1: Projects -->
     <div data-panel="projects" class="portfolio-panel">
-      <div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p) => (
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start py-12 border-t border-slate-100">
-            <div class="md:col-span-4 flex items-baseline gap-5">
-              <span class="text-sm font-mono text-slate-300">{p.no}</span>
-              <h3 class="text-2xl font-bold text-[#3aa693]">{p.title}</h3>
-            </div>
-
-            <div class="md:col-span-5">
-              <p class="text-slate-500 text-sm font-light leading-relaxed">{p.desc}</p>
-            </div>
-
-            <div class="md:col-span-3 flex flex-col gap-5">
-              <div class="flex flex-wrap gap-2">
-                {p.tags.map((t) => (
-                  <span class="px-3 py-1.5 border border-slate-200 bg-white text-slate-500 text-[10px] tracking-wider uppercase font-medium">
-                    {t}
-                  </span>
-                ))}
+          <article class="group rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-[#3aa693]/60 hover:shadow-md transition-all duration-300 flex flex-col">
+            <!-- Thumbnail -->
+            <a href={`${base}/projects/${p.slug}`} class="block p-3 pb-0">
+              <div class="aspect-video w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-100">
+                <img
+                  src={encodeURI(`${base}${p.image}`)}
+                  alt={`${p.title} demo preview`}
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
-              <a
-                href={p.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-[#3aa693] hover:text-[#2d8576] text-[10px] tracking-[0.2em] font-bold uppercase transition-colors"
-              >
-                View the demo →
-              </a>
+            </a>
+
+            <!-- Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-5">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#3aa693] transition-colors mb-2">
+                  <a href={`${base}/projects/${p.slug}`}>{p.title}</a>
+                </h3>
+                <p class="text-slate-500 text-sm font-light leading-relaxed line-clamp-3">
+                  {p.shortDesc}
+                </p>
+              </div>
+
+              <!-- Footer -->
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                {p.demo ? (
+                  <a
+                    href={p.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium text-[#3aa693] hover:text-[#2d8576] transition-colors"
+                  >
+                    <span>Live Demo</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                ) : (
+                  <span class="text-xs text-slate-400">No Link</span>
+                )}
+
+                <a
+                  href={`${base}/projects/${p.slug}`}
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-[#3aa693] text-slate-700 hover:text-white text-xs font-medium transition-colors"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
