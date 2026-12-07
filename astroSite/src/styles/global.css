@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  font-size: clamp(16px, 0.9vw, 22px);
+}
+
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(20px);
