@@ -2,15 +2,80 @@
 // src/components/Header.astro
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<header class="fixed top-0 left-0 w-full bg-[#fcfcfc]/80 backdrop-blur-md border-b border-slate-100 p-6 md:p-8 flex justify-between items-center z-50">
-  
-  <div class="text-sm font-bold tracking-widest text-slate-800">
-    <a href={`${base}/#home`}>Home</a> 
+<header id="siteHeader" class="fixed top-0 left-0 w-full bg-[#fcfcfc]/85 backdrop-blur-md border-b border-slate-100 z-50">
+  <div class="max-w-6xl mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+    <div class="text-sm font-bold tracking-widest text-slate-900">
+      <a href={`${base}/#home`} class="hover:text-[#3aa693] transition-colors">NDT</a>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+      <a href={`${base}/#about`} data-nav="about" class="nav-link relative text-[11px] font-bold tracking-[0.2em] text-slate-400 hover:text-slate-900 transition uppercase">About</a>
+      <a href={`${base}/#portfolio`} data-nav="portfolio" class="nav-link relative text-[11px] font-bold tracking-[0.2em] text-slate-400 hover:text-slate-900 transition uppercase">Portfolio</a>
+      <a href={`${base}/#contact`} data-nav="contact" class="nav-link relative text-[11px] font-bold tracking-[0.2em] text-slate-400 hover:text-slate-900 transition uppercase">Contact</a>
+    </nav>
+
+    <!-- Mobile Hamburger Button -->
+    <button
+      id="menuBtn"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobileNav"
+      class="md:hidden w-10 h-10 -mr-2 flex flex-col justify-center items-center gap-1.5 text-slate-800 cursor-pointer"
+    >
+      <span class="menu-line w-5 h-0.5 bg-current transition-transform duration-200"></span>
+      <span class="menu-line w-5 h-0.5 bg-current transition-opacity duration-200"></span>
+      <span class="menu-line w-5 h-0.5 bg-current transition-transform duration-200"></span>
+    </button>
   </div>
-  
-  <nav class="flex gap-4 md:gap-8">
-    <a href={`${base}/#about`} class="text-[10px] md:text-[11px] font-bold tracking-[0.2em] text-slate-400 hover:text-slate-900 transition uppercase">About</a>
-    <a href={`${base}/#portfolio`} class="text-[10px] md:text-[11px] font-bold tracking-[0.2em] text-slate-400 hover:text-slate-900 transition uppercase">Portfolio</a>
-    <a href={`${base}/#contact`} class="text-[10px] md:text-[11px] font-bold tracking-[0.2em] text-slate-400 hover:text-slate-900 transition uppercase">Contact</a>
+
+  <!-- Mobile Dropdown Menu -->
+  <nav
+    id="mobileNav"
+    aria-label="Mobile navigation"
+    class="hidden md:hidden border-t border-slate-100 bg-[#fcfcfc] px-6 py-4 flex-col gap-1"
+  >
+    <a href={`${base}/#about`} data-nav="about" class="mobile-nav-link py-3 text-xs font-bold tracking-[0.2em] text-slate-600 hover:text-[#3aa693] uppercase border-b border-slate-100">About</a>
+    <a href={`${base}/#portfolio`} data-nav="portfolio" class="mobile-nav-link py-3 text-xs font-bold tracking-[0.2em] text-slate-600 hover:text-[#3aa693] uppercase border-b border-slate-100">Portfolio</a>
+    <a href={`${base}/#contact`} data-nav="contact" class="mobile-nav-link py-3 text-xs font-bold tracking-[0.2em] text-slate-600 hover:text-[#3aa693] uppercase">Contact</a>
   </nav>
 </header>
+
+<style>
+  #siteHeader.menu-open .menu-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  #siteHeader.menu-open .menu-line:nth-child(2) {
+    opacity: 0;
+  }
+  #siteHeader.menu-open .menu-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  const setOpen = (open: boolean) => {
+    if (!header || !menuBtn || !mobileNav) return;
+    header.classList.toggle('menu-open', open);
+    mobileNav.classList.toggle('hidden', !open);
+    mobileNav.classList.toggle('flex', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  menuBtn?.addEventListener('click', () => setOpen(!header?.classList.contains('menu-open')));
+  mobileNav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+  matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

@@ -12,6 +12,110 @@ const certificates = [
     desc: "Development of a data synchronization and information retrieval solution for BIM-Revit projects.",
   },
 ];
+
+interface TechItem {
+  name: string;
+  group: 'core' | 'frameworks' | 'apis';
+  groupLabel: string;
+  url: string;
+  color: string;
+  learning?: boolean;
+  svg: string;
+}
+
+const techStack: TechItem[] = [
+  {
+    name: "C# (.NET)",
+    group: "core",
+    groupLabel: "Core Languages",
+    url: "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    color: "#512BD4",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M12 1.5l9.5 5.5v10L12 22.5 2.5 17V7L12 1.5zm0 2.3L4.5 8.1v7.8L12 20.2l7.5-4.3V8.1L12 3.8zm-1.2 4.4c1.6 0 2.9.8 3.5 2.1l-1.7 1c-.3-.7-1-1.2-1.8-1.2-1.2 0-2.1.9-2.1 2.2s.9 2.2 2.1 2.2c.8 0 1.5-.5 1.8-1.2l1.7 1c-.6 1.3-1.9 2.1-3.5 2.1-2.3 0-4.1-1.7-4.1-4.1s1.8-4.1 4.1-4.1zm5.4 1.5h.9v1.1h.9V9.7h.9v1.1h.7v.8h-.7v1.2h.7v.8h-.7v1.1H18v-1.1h-.9v1.1h-.9v-1.1h-.7v-.8h.7v-1.2h-.7v-.8h.7V9.7zm.9 1.9v1.2h.9v-1.2h-.9z"/></svg>`,
+  },
+  {
+    name: "Python",
+    group: "core",
+    groupLabel: "Core Languages",
+    url: "https://www.python.org/",
+    color: "#3776AB",
+    learning: true,
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.913 0ZM8.708 1.85c.578 0 1.046.47 1.046 1.052 0 .581-.468 1.051-1.046 1.051-.579 0-1.046-.47-1.046-1.051 0-.582.467-1.052 1.046-1.052Zm3.372 22.15c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.087 24Zm3.205-1.85c-.578 0-1.046-.47-1.046-1.052 0-.581.468-1.051 1.046-1.051.579 0 1.046.47 1.046 1.051 0 .582-.467 1.052-1.046 1.052Z"/></svg>`,
+  },
+  {
+    name: "JavaScript",
+    group: "core",
+    groupLabel: "Core Languages",
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    color: "#EAB308",
+    learning: true,
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>`,
+  },
+  {
+    name: "HTML5 & CSS3",
+    group: "core",
+    groupLabel: "Core Languages",
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    color: "#E34F26",
+    learning: true,
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>`,
+  },
+  {
+    name: "Flask",
+    group: "frameworks",
+    groupLabel: "Frameworks & Tools",
+    url: "https://flask.palletsprojects.com/",
+    color: "#0F172A",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10"><path d="M9 3h6"/><path d="M10 3v5.4a2 2 0 0 1-.4 1.2L4.8 17a2.5 2.5 0 0 0 2 4h10.4a2.5 2.5 0 0 0 2-4l-4.8-7.4a2 2 0 0 1-.4-1.2V3"/><path d="M7.2 14.5h9.6"/></svg>`,
+  },
+  {
+    name: "Socket.IO",
+    group: "frameworks",
+    groupLabel: "Frameworks & Tools",
+    url: "https://socket.io/",
+    color: "#0F172A",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.2c5.412 0 9.8 4.388 9.8 9.8s-4.388 9.8-9.8 9.8-9.8-4.388-9.8-9.8S6.588 2.2 12 2.2zm3.26 3.22L7.76 12h4.08l-3.1 6.58L16.24 12h-4.08l3.1-6.58z"/></svg>`,
+  },
+  {
+    name: "Newtonsoft.Json",
+    group: "frameworks",
+    groupLabel: "Frameworks & Tools",
+    url: "https://www.newtonsoft.com/json",
+    color: "#3aa693",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>`,
+  },
+  {
+    name: "Unity",
+    group: "frameworks",
+    groupLabel: "Frameworks & Tools",
+    url: "https://unity.com/",
+    color: "#1E293B",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M10.4 17.8l-3.9-2.2V11l-2-1.2v7.1l6.2 3.6 3.5-2-3.8-2.2v1.5zm11.1-7.4L15.3 6.8 11.8 8.8l3.8 2.2 3.9-2.2v4.5l2 1.2V10.4zM12 2.4L5.8 6l3.5 2L12 6.5 14.7 8l3.5-2L12 2.4zm0 5.9L8.2 10.5v4.4L12 17.1l3.8-2.2v-4.4L12 8.3z"/></svg>`,
+  },
+  {
+    name: "Autodesk Revit API",
+    group: "apis",
+    groupLabel: "Specialized APIs",
+    url: "https://www.autodesk.com/developer-network/platform-technologies/revit",
+    color: "#0696D7",
+    svg: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10"><path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm3 2.5h4.8c2 0 3.3 1.1 3.3 2.9 0 1.3-.7 2.3-1.9 2.7l2.2 3.4h-2.4l-1.9-3.1h-2V16.5H8v-9zm2.1 1.8v2.4h2.4c.9 0 1.4-.4 1.4-1.2s-.5-1.2-1.4-1.2h-2.4z"/></svg>`,
+  },
+  {
+    name: "Google Model-Viewer",
+    group: "apis",
+    groupLabel: "Specialized APIs",
+    url: "https://modelviewer.dev/",
+    color: "#4285F4",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>`,
+  },
+  {
+    name: "WebSockets",
+    group: "apis",
+    groupLabel: "Specialized APIs",
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+    color: "#009D9A",
+    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10"><path d="M7 16l-4-4 4-4"/><path d="M3 12h18"/><path d="M17 8l4 4-4 4"/><path d="M12 3v3"/><path d="M12 18v3"/></svg>`,
+  },
+];
 ---
 <section id="portfolio" class="pt-20 pb-32 bg-[#fcfcfc] border-t border-slate-100 scroll-mt-24">
   <div class="max-w-6xl mx-auto px-6">
@@ -144,63 +248,85 @@ const certificates = [
 
     <!-- Tab 3: Tech Stack -->
     <div data-panel="tech-stack" class="portfolio-panel hidden">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-        <div class="flex flex-col gap-6">
-          <h3 class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase border-b border-slate-100 pb-4">
-            Core Languages
-          </h3>
-          <div class="flex flex-wrap gap-3">
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              C# (.NET)
-            </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm">
-              Python <span class="text-slate-300 mx-1">·</span> <span class="text-slate-400 text-xs italic">Learning</span>
-            </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm">
-              JavaScript <span class="text-slate-300 mx-1">·</span> <span class="text-slate-400 text-xs italic">Learning</span>
-            </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm">
-              HTML5 & CSS3 <span class="text-slate-300 mx-1">·</span> <span class="text-slate-400 text-xs italic">Learning</span>
-            </div>
-          </div>
-        </div>
+      <!-- Category Filter -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8" role="group" aria-label="Filter tech stack">
+        <button
+          type="button"
+          data-stack-filter="all"
+          aria-pressed="true"
+          class="stack-filter px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-slate-900 text-white"
+        >
+          All ({techStack.length})
+        </button>
+        <button
+          type="button"
+          data-stack-filter="core"
+          aria-pressed="false"
+          class="stack-filter px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-[#3aa693] hover:text-[#3aa693]"
+        >
+          Core Languages
+        </button>
+        <button
+          type="button"
+          data-stack-filter="frameworks"
+          aria-pressed="false"
+          class="stack-filter px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-[#3aa693] hover:text-[#3aa693]"
+        >
+          Frameworks &amp; Tools
+        </button>
+        <button
+          type="button"
+          data-stack-filter="apis"
+          aria-pressed="false"
+          class="stack-filter px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer bg-white border border-slate-200 text-slate-600 hover:border-[#3aa693] hover:text-[#3aa693]"
+        >
+          Specialized APIs
+        </button>
+      </div>
 
-        <div class="flex flex-col gap-6">
-          <h3 class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase border-b border-slate-100 pb-4">
-            Frameworks & Tools
-          </h3>
-          <div class="flex flex-wrap gap-3">
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              Flask
+      <!-- Logo Wall -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="techWall">
+        {techStack.map((tech) => (
+          <a
+            href={tech.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-group={tech.group}
+            class="tech-card group relative p-5 rounded-xl border border-slate-200 bg-white hover:border-[#3aa693] hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[156px]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] tracking-[0.15em] text-slate-400 font-semibold uppercase">
+                {tech.groupLabel}
+              </span>
+              {tech.learning && (
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-medium">
+                  Learning
+                </span>
+              )}
             </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              Socket.IO
-            </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              Newtonsoft.Json
-            </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              Unity
-            </div>
-          </div>
-        </div>
 
-        <div class="flex flex-col gap-6">
-          <h3 class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase border-b border-slate-100 pb-4">
-            Specialized APIs
-          </h3>
-          <div class="flex flex-wrap gap-3">
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              Autodesk Revit API
+            <div class="my-4 transition-transform duration-200 group-hover:scale-110 origin-left" style={`color: ${tech.color};`} set:html={tech.svg} />
+
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm font-semibold text-slate-800 group-hover:text-[#3aa693] transition-colors">
+                {tech.name}
+              </strong>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 text-[#3aa693] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
             </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              Google Model-Viewer
-            </div>
-            <div class="px-4 py-2 border border-slate-200 bg-white text-slate-700 text-sm font-medium">
-              WebSockets
-            </div>
-          </div>
-        </div>
+          </a>
+        ))}
       </div>
     </div>
 
@@ -232,6 +358,38 @@ const certificates = [
 
       panels.forEach((panel) => {
         panel.classList.toggle('hidden', panel.dataset.panel !== target);
+      });
+    });
+  });
+
+  // Tech Stack category filter
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.stack-filter');
+  const techCards = document.querySelectorAll<HTMLElement>('.tech-card');
+
+  const filterActive = ['bg-slate-900', 'text-white'];
+  const filterInactive = ['bg-white', 'border', 'border-slate-200', 'text-slate-600', 'hover:border-[#3aa693]', 'hover:text-[#3aa693]'];
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.stackFilter;
+
+      filterBtns.forEach((b) => {
+        const isOn = b.dataset.stackFilter === f;
+        b.setAttribute('aria-pressed', String(isOn));
+        if (isOn) {
+          b.classList.add(...filterActive);
+          b.classList.remove(...filterInactive);
+        } else {
+          b.classList.remove(...filterActive);
+          b.classList.add(...filterInactive);
+        }
+      });
+
+      techCards.forEach((card) => {
+        const dim = f !== 'all' && card.dataset.group !== f;
+        card.classList.toggle('opacity-25', dim);
+        card.classList.toggle('grayscale', dim);
+        card.classList.toggle('pointer-events-none', dim);
       });
     });
   });
