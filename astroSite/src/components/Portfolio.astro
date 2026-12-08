@@ -206,25 +206,7 @@ const techStack: TechItem[] = [
               </div>
 
               <!-- Footer -->
-              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                {p.demo ? (
-                  <a
-                    href={p.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs font-medium text-[#3aa693] hover:text-[#2d8576] transition-colors"
-                  >
-                    <span>Live Demo</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </a>
-                ) : (
-                  <span class="text-xs text-slate-400">No Link</span>
-                )}
-
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
                 <a
                   href={`${base}/projects/${p.slug}`}
                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-[#3aa693] text-slate-700 hover:text-white text-xs font-medium transition-colors"
