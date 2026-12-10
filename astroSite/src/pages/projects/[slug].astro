@@ -80,26 +80,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap gap-3">
-            {project.demo ? (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3aa693] hover:bg-[#2d8576] text-white text-sm font-medium shadow-sm transition-all"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-                <span>Live Demo</span>
-              </a>
-            ) : (
-              <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-400 text-sm font-medium cursor-not-allowed">
-                No Link
-              </span>
-            )}
-
             {project.github ? (
               <a
                 href={project.github}
